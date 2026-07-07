@@ -1,0 +1,21 @@
+<odoo>
+    <record id="module_category_telecom" model="ir.module.category">
+        <field name="name">Telecom</field>
+    </record>
+
+    <record id="group_telecom_cliente" model="res.groups">
+        <field name="name">Cliente</field>
+        <field name="category_id" ref="module_category_telecom"/>
+    </record>
+
+    <record id="group_telecom_tecnico" model="res.groups">
+        <field name="name">Técnico</field>
+        <field name="category_id" ref="module_category_telecom"/>
+    </record>
+
+    <record id="group_telecom_admin" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="category_id" ref="module_category_telecom"/>
+        <field name="implied_ids" eval="[(4, ref('group_telecom_tecnico'))]"/>
+    </record>
+</odoo>

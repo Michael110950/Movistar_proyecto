@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_telecom_plan_tree" model="ir.ui.view">
+        <field name="name">telecom.plan.tree</field>
+        <field name="model">telecom.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nombre"/>
+                <field name="precio"/>
+                <field name="gb"/>
+                <field name="minutos"/>
+                <field name="velocidad"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_telecom_plan_form" model="ir.ui.view">
+        <field name="name">telecom.plan.form</field>
+        <field name="model">telecom.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="nombre"/>
+                        <field name="precio"/>
+                        <field name="gb"/>
+                        <field name="minutos"/>
+                        <field name="sms"/>
+                        <field name="velocidad"/>
+                        <field name="estado"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telecom_plan" model="ir.actions.act_window">
+        <field name="name">Planes</field>
+        <field name="res_model">telecom.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_telecom_plan"
+              name="Planes"
+              parent="telecom_core.menu_telecom_root"
+              action="action_telecom_plan"
+              sequence="20"/>
+</odoo>

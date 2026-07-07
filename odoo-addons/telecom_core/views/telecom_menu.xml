@@ -1,0 +1,3 @@
+<odoo>
+    <menuitem id="menu_telecom_root" name="Telecom" sequence="10"/>
+</odoo>
