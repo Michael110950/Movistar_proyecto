@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_telecom_sim_admin,telecom.sim.admin,model_telecom_sim,telecom_core.group_telecom_admin,1,1,1,1
+access_telecom_sim_tecnico,telecom.sim.tecnico,model_telecom_sim,telecom_core.group_telecom_tecnico,1,1,1,0

@@ -1,0 +1,50 @@
+<odoo>
+    <record id="view_telecom_sim_tree" model="ir.ui.view">
+        <field name="name">telecom.sim.tree</field>
+        <field name="model">telecom.sim</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="iccid"/>
+                <field name="cliente_id"/>
+                <field name="plan_id"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_telecom_sim_form" model="ir.ui.view">
+        <field name="name">telecom.sim.form</field>
+        <field name="model">telecom.sim</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="iccid"/>
+                            <field name="imsi"/>
+                            <field name="pin" groups="telecom_core.group_telecom_admin"/>
+                            <field name="puk" groups="telecom_core.group_telecom_admin"/>
+                        </group>
+                        <group>
+                            <field name="cliente_id"/>
+                            <field name="plan_id"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telecom_sim" model="ir.actions.act_window">
+        <field name="name">SIM Cards</field>
+        <field name="res_model">telecom.sim</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_telecom_sim"
+              name="SIM Cards"
+              parent="telecom_core.menu_telecom_root"
+              action="action_telecom_sim"
+              sequence="30"/>
+</odoo>

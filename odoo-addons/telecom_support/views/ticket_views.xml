@@ -1,0 +1,50 @@
+<odoo>
+    <record id="view_telecom_ticket_tree" model="ir.ui.view">
+        <field name="name">telecom.ticket.tree</field>
+        <field name="model">telecom.ticket</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="numero"/>
+                <field name="cliente_id"/>
+                <field name="categoria"/>
+                <field name="prioridad"/>
+                <field name="estado"/>
+                <field name="fecha"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_telecom_ticket_form" model="ir.ui.view">
+        <field name="name">telecom.ticket.form</field>
+        <field name="model">telecom.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="numero"/>
+                        <field name="cliente_id"/>
+                        <field name="categoria"/>
+                        <field name="prioridad"/>
+                        <field name="estado"/>
+                        <field name="fecha"/>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telecom_ticket" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="res_model">telecom.ticket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_telecom_ticket"
+              name="Tickets"
+              parent="telecom_core.menu_telecom_root"
+              action="action_telecom_ticket"
+              sequence="60"/>
+</odoo>
