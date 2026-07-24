@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Reportar problema - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 600px;">
+    <h2 class="mb-4">Reportar un problema</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Categoría</label>
+            <select class="form-select" name="categoria" required>
+                <option value="">Selecciona una categoría</option>
+                {% for valor, etiqueta in categorias %}
+                <option value="{{ valor }}">{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Prioridad</label>
+            <select class="form-select" name="prioridad">
+                {% for valor, etiqueta in prioridades %}
+                <option value="{{ valor }}" {% if valor == 'media' %}selected{% endif %}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" name="descripcion" rows="4" required></textarea>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Enviar ticket</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Dashboard Administrativo</h2>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <h6 class="text-muted">Clientes totales</h6>
+                <h3>{{ total_clientes }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <h6 class="text-muted">Clientes activos</h6>
+                <h3>{{ clientes_activos }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <h6 class="text-muted">Ingresos (pagados)</h6>
+                <h3>${{ ingresos_totales }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3 shadow-sm">
+                <h6 class="text-muted">Tickets totales</h6>
+                <h3>{{ total_tickets }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Planes vendidos</h5>
+                <canvas id="chartPlanes"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Tickets por estado</h5>
+                <canvas id="chartTickets"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    new Chart(document.getElementById('chartPlanes'), {
+        type: 'bar',
+        data: { labels: {{ planes_labels|safe }}, datasets: [{ label: 'Facturas por plan', data: {{ planes_data|safe }}, backgroundColor: '#0d6efd' }] },
+        options: { responsive: true }
+    });
+    new Chart(document.getElementById('chartTickets'), {
+        type: 'doughnut',
+        data: { labels: {{ tickets_labels|safe }}, datasets: [{ data: {{ tickets_data|safe }}, backgroundColor: ['#ffc107', '#0dcaf0', '#198754', '#6c757d'] }] },
+        options: { responsive: true }
+    });
+</script>
+{% endblock %}

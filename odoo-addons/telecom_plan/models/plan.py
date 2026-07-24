@@ -5,6 +5,7 @@ from odoo.exceptions import ValidationError
 class TelecomPlan(models.Model):
     _name = 'telecom.plan'
     _description = 'Plan móvil'
+    _rec_name = 'nombre'
     _order = 'precio asc'
 
     nombre = fields.Char(string='Nombre', required=True)

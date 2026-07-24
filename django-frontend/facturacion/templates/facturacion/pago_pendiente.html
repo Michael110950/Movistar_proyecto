@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Pago pendiente - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-warning">Tu pago quedó pendiente de confirmación.</div>
+    <h4>Factura {{ factura.numero }}</h4>
+    <p>Total: ${{ factura.total }}</p>
+    <p class="text-muted">Presenta este número en una tienda física, o confirma abajo cuando hayas hecho tu transferencia.</p>
+    <form method="post" action="{% url 'confirmar_pago' factura.numero %}">
+        {% csrf_token %}
+        <button class="btn btn-primary w-100" type="submit">Ya pagué — confirmar</button>
+    </form>
+    <a href="{% url 'mis_facturas' %}" class="btn btn-outline-secondary w-100 mt-2">Volver a mis facturas</a>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Mis Compras - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Mis Compras de Celulares</h2>
+    {% if ordenes %}
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr><th>Número</th><th>Celular</th><th>Total</th><th>Método</th><th>Estado</th><th>Fecha</th></tr>
+        </thead>
+        <tbody>
+            {% for orden in ordenes %}
+            <tr>
+                <td>{{ orden.numero }}</td>
+                <td>{{ orden.device_id.1 }}</td>
+                <td>${{ orden.total }}</td>
+                <td>{{ orden.metodo_pago }}</td>
+                <td>
+                    <span class="badge {% if orden.estado == 'pagado' %}bg-success{% else %}bg-secondary{% endif %}">
+                        {{ orden.estado }}
+                    </span>
+                </td>
+                <td>{{ orden.fecha }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mv-feature-icon mx-auto mb-3">📱</div>
+        <p class="text-muted mb-3">Aún no has comprado ningún celular.</p>
+        <a href="{% url 'catalogo_celulares' %}" class="btn btn-outline-primary">Ver catálogo</a>
+    </div>
+    {% endif %}
+    <a href="{% url 'mi_cuenta' %}" class="btn btn-outline-secondary">Volver a Mi Cuenta</a>
+</div>
+{% endblock %}

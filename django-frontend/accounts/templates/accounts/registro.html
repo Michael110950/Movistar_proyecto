@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <h2 class="mb-4">Crear cuenta</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><input class="form-control" name="nombre" placeholder="Nombre" value="{{ nombre|default:'' }}" required></div>
+        <div class="mb-3"><input class="form-control" name="apellido" placeholder="Apellido" value="{{ apellido|default:'' }}" required></div>
+        <div class="mb-3">
+            <input class="form-control" name="cedula" placeholder="Cédula (10 dígitos)"
+                   value="{{ cedula|default:'' }}" pattern="\d{10}" maxlength="10"
+                   inputmode="numeric" title="Debe tener exactamente 10 dígitos numéricos" required>
+        </div>
+        <div class="mb-3"><input class="form-control" type="email" name="correo" placeholder="Correo" value="{{ correo|default:'' }}" required></div>
+        <div class="mb-3">
+            <input class="form-control" name="telefono" placeholder="Teléfono (10 dígitos)"
+                   value="{{ telefono|default:'' }}" pattern="\d{10}" maxlength="10"
+                   inputmode="numeric" title="Debe tener exactamente 10 dígitos numéricos">
+        </div>
+        <div class="mb-1">
+            <input class="form-control" type="password" name="password" id="password"
+                   placeholder="Contraseña" minlength="8" required oninput="validarPassword()">
+        </div>
+        <ul class="small text-muted mb-3" id="requisitos" style="list-style: none; padding-left: 0;">
+            <li id="req-len">○ Mínimo 8 caracteres</li>
+            <li id="req-mayus">○ Una letra mayúscula</li>
+            <li id="req-minus">○ Una letra minúscula</li>
+            <li id="req-num">○ Un número</li>
+            <li id="req-esp">○ Un carácter especial (!@#$%...)</li>
+        </ul>
+        <div class="mb-3">
+            <input class="form-control" type="password" name="password_confirm" placeholder="Confirmar contraseña" required>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Registrarme</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function validarPassword() {
+    const pass = document.getElementById('password').value;
+    marcar('req-len', pass.length >= 8);
+    marcar('req-mayus', /[A-Z]/.test(pass));
+    marcar('req-minus', /[a-z]/.test(pass));
+    marcar('req-num', /\d/.test(pass));
+    marcar('req-esp', /[!@#$%^&*(),.?":{}|<>_\-]/.test(pass));
+}
+function marcar(id, cumple) {
+    const el = document.getElementById(id);
+    if (cumple) {
+        el.style.color = 'green';
+        el.textContent = el.textContent.replace('○', '✓');
+    } else {
+        el.style.color = '';
+        el.textContent = el.textContent.replace('✓', '○');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mis Recargas - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mis Recargas</h2>
+        <div class="text-end">
+            <h6 class="text-muted mb-0">Saldo actual</h6>
+            <h4>${{ saldo_actual }}</h4>
+        </div>
+    </div>
+    <a href="{% url 'hacer_recarga' %}" class="btn btn-primary mb-4">+ Nueva recarga</a>
+    {% if recargas %}
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr><th>Número</th><th>Monto</th><th>Método</th><th>Fecha</th></tr>
+        </thead>
+        <tbody>
+            {% for recarga in recargas %}
+            <tr>
+                <td>{{ recarga.numero }}</td>
+                <td>${{ recarga.monto }}</td>
+                <td>{{ recarga.metodo_pago }}</td>
+                <td>{{ recarga.fecha }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mv-feature-icon mx-auto mb-3">💳</div>
+        <p class="text-muted mb-3">Aún no has realizado ninguna recarga.</p>
+        <a href="{% url 'hacer_recarga' %}" class="btn btn-outline-primary">Recargar ahora</a>
+    </div>
+    {% endif %}
+    <a href="{% url 'mi_cuenta' %}" class="btn btn-outline-secondary">Volver a Mi Cuenta</a>
+</div>
+{% endblock %}

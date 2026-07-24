@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Mi Cuenta - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Mi Cuenta</h2>
+    {% if cliente %}
+        <p><strong>Nombre:</strong> {{ cliente.nombre }} {{ cliente.apellido }}</p>
+        <p><strong>Cédula:</strong> {{ cliente.cedula }}</p>
+        <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+        <p><strong>Estado:</strong> {{ cliente.estado }}</p>
+    {% else %}
+        <p>No se encontró tu información de cliente en el sistema.</p>
+    {% endif %}
+    <a href="{% url 'mis_facturas' %}" class="btn btn-outline-primary mt-3 me-2">Ver mis facturas</a>
+    <a href="{% url 'mis_tickets' %}" class="btn btn-outline-primary mt-3 me-2">Mis tickets de soporte</a>
+    <a href="{% url 'logout' %}" class="btn btn-outline-danger mt-3">Cerrar sesión</a>
+    <a href="{% url 'mis_recargas' %}" class="btn btn-outline-primary mt-3 me-2">Recargar saldo</a>
+    <a href="{% url 'mi_tarjeta' %}" class="btn btn-outline-primary mt-3 me-2">Mi tarjeta</a>
+</div>
+{% endblock %}

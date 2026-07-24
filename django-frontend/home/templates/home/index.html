@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Movistar - Inicio{% endblock %}
+{% block content %}
+<section class="mv-hero text-center">
+    <div class="container position-relative">
+        <span class="badge rounded-pill bg-white text-primary fw-semibold mb-3 px-3 py-2">Ecuador</span>
+        <h1>Conéctate con Movistar</h1>
+        <p class="mx-auto">Planes móviles, celulares y recargas — todo desde una sola cuenta.</p>
+        <a href="{% url 'catalogo_planes' %}" class="btn-light-cta">Ver planes disponibles</a>
+        <div class="mv-chips">
+            <a href="{% url 'catalogo_planes' %}" class="mv-chip">📶 Planes</a>
+            <a href="{% url 'catalogo_celulares' %}" class="mv-chip">📱 Celulares</a>
+            <a href="{% url 'hacer_recarga' %}" class="mv-chip">💳 Recargas</a>
+        </div>
+    </div>
+</section>
+
+<!-- Carrusel de promociones -->
+<section class="container py-5">
+    <div id="mvPromoCarousel" class="carousel slide mv-promo-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mvPromoCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mvPromoCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mvPromoCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner rounded-4">
+            <div class="carousel-item active">
+                <div class="mv-promo-slide" style="background-image: url('{% static 'img/promos/promo1.jpg' %}');">
+                    <div class="mv-promo-overlay"></div>
+                    <div class="mv-promo-text">
+                        <span class="badge bg-white text-primary mb-2">Nuevo</span>
+                        <h3>Doble de gigas en todos los planes</h3>
+                        <p>Actívalo hoy y disfruta más datos por el mismo precio.</p>
+                        <a href="{% url 'catalogo_planes' %}" class="btn btn-light fw-semibold">Ver planes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="mv-promo-slide" style="background-image: url('{% static 'img/promos/promo2.jpg' %}');">
+                    <div class="mv-promo-overlay"></div>
+                    <div class="mv-promo-text">
+                        <span class="badge bg-white text-primary mb-2">Oferta</span>
+                        <h3>Cámbiate a Movistar y llévate un celular nuevo</h3>
+                        <p>Contrata un plan pospago y elige tu equipo con descuento.</p>
+                        <a href="{% url 'catalogo_celulares' %}" class="btn btn-light fw-semibold">Ver celulares</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="mv-promo-slide" style="background-image: url('{% static 'img/promos/promo3.jpg' %}');">
+                    <div class="mv-promo-overlay"></div>
+                    <div class="mv-promo-text">
+                        <span class="badge bg-white text-primary mb-2">Recarga</span>
+                        <h3>Recarga desde la web en segundos</h3>
+                        <p>Sin filas, sin comisión, con confirmación inmediata.</p>
+                        <a href="{% url 'hacer_recarga' %}" class="btn btn-light fw-semibold">Recargar ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mvPromoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mvPromoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- Carrusel de celulares destacados -->
+<section class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Celulares destacados</h2>
+        <a href="{% url 'catalogo_celulares' %}" class="btn btn-outline-primary btn-sm">Ver todos</a>
+    </div>
+
+    {% if celulares_destacados %}
+    <div class="mv-device-carousel-wrap">
+        <button class="mv-carousel-arrow mv-carousel-arrow-left" onclick="mvScrollDevices(-1)" aria-label="Anterior">&#8249;</button>
+        <div class="mv-device-carousel" id="mvDeviceCarousel">
+            {% for device in celulares_destacados %}
+            <div class="mv-device-slide">
+                <div class="card h-100 shadow-sm">
+                    <div class="mv-device-thumb">
+                        {% if device.imagen %}
+                        <img src="data:image/png;base64,{{ device.imagen }}" alt="{{ device.nombre }}">
+                        {% else %}
+                        <div class="mv-device-thumb-placeholder">📱</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-info align-self-start mb-2">{{ device.marca }}</span>
+                        <h6 class="card-title">{{ device.nombre }}</h6>
+                        <div class="fs-5 fw-bold mb-3" style="color: var(--mv-blue-deep);">${{ device.precio }}</div>
+                        <a href="{% url 'comprar_celular' device.id %}" class="btn btn-primary w-100 mt-auto">Lo quiero</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="mv-carousel-arrow mv-carousel-arrow-right" onclick="mvScrollDevices(1)" aria-label="Siguiente">&#8250;</button>
+    </div>
+    {% else %}
+    <p class="text-muted">No hay celulares destacados por el momento.</p>
+    {% endif %}
+</section>
+
+<section class="container py-5">
+    <div class="row text-center g-4 mb-5">
+        <div class="col-md-4">
+            <div class="mv-feature-icon mx-auto mb-3">📶</div>
+            <h5>Cobertura nacional</h5>
+            <p class="text-muted">Red 4G/5G en todo Ecuador, sin sorpresas.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="mv-feature-icon mx-auto mb-3">⚡</div>
+            <h5>Activación inmediata</h5>
+            <p class="text-muted">Contrata un plan o recarga y queda activo al instante.</p>
+        </div>
+        <div class="col-md-4">
+            <div class="mv-feature-icon mx-auto mb-3">🔒</div>
+            <h5>Todo en una cuenta</h5>
+            <p class="text-muted">Facturas, compras y recargas, todo desde tu panel.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mv-band py-5">
+    <div class="container text-center">
+        <h2 class="mb-3">¿Buscas un plan nuevo?</h2>
+        <p class="text-muted mb-4">Compara datos, minutos y precio en un solo lugar.</p>
+        <a href="{% url 'catalogo_planes' %}" class="btn btn-primary btn-lg">Ver catálogo de planes</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function mvScrollDevices(direction) {
+    const track = document.getElementById('mvDeviceCarousel');
+    const slide = track.querySelector('.mv-device-slide');
+    const gap = 16;
+    const amount = (slide ? slide.offsetWidth + gap : 240) * 2;
+    track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+}
+</script>
+{% endblock %}

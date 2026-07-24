@@ -5,7 +5,7 @@
     'category': 'Services',
     'author': 'Michael',
     'license': 'LGPL-3',
-    'depends': ['telecom_core', 'telecom_billing'],
+    'depends': ['telecom_core', 'movi_facturacion'],
     'data': [
         'security/ir.model.access.csv',
         'views/payment_views.xml',

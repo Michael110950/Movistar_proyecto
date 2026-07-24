@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 400px;">
+    <h2 class="mb-4">Iniciar sesión</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="mb-3"><input class="form-control" type="email" name="correo" placeholder="Correo" required></div>
+        <div class="mb-3"><input class="form-control" type="password" name="password" placeholder="Contraseña" required></div>
+        <button class="btn btn-primary w-100" type="submit">Entrar</button>
+    </form>
+</div>
+{% endblock %}

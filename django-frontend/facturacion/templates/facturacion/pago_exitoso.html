@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Pago exitoso - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-success">¡Pago registrado con éxito!</div>
+    <h4>Factura {{ factura.numero }}</h4>
+    <p>Monto pagado: ${{ factura.total }}</p>
+    <p>Estado actual: <strong>{{ factura.estado }}</strong></p>
+    <a href="{% url 'mis_facturas' %}" class="btn btn-primary">Ver mis facturas</a>
+</div>
+{% endblock %}

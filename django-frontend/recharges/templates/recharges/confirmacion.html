@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Recarga exitosa - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-success">¡Recarga realizada con éxito!</div>
+    <h4>{{ recarga.numero }}</h4>
+    <p>Monto recargado: ${{ recarga.monto }}</p>
+    <p>Método de pago: {{ recarga.metodo_pago }}</p>
+    <p><strong>Nuevo saldo: ${{ saldo_actual }}</strong></p>
+    <a href="{% url 'mi_cuenta' %}" class="btn btn-primary">Ir a Mi Cuenta</a>
+</div>
+{% endblock %}

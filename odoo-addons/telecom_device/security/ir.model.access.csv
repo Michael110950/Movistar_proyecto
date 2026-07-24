@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_telecom_device_admin,telecom.device.admin,model_telecom_device,telecom_core.group_telecom_admin,1,1,1,1
+access_telecom_device_tecnico,telecom.device.tecnico,model_telecom_device,telecom_core.group_telecom_tecnico,1,0,0,0
+access_telecom_device_order_admin,telecom.device.order.admin,model_telecom_device_order,telecom_core.group_telecom_admin,1,1,1,1
+access_telecom_device_order_tecnico,telecom.device.order.tecnico,model_telecom_device_order,telecom_core.group_telecom_tecnico,1,0,0,0

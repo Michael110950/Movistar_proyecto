@@ -1,0 +1,45 @@
+<odoo>
+    <record id="view_telecom_recharge_tree" model="ir.ui.view">
+        <field name="name">telecom.recharge.tree</field>
+        <field name="model">telecom.recharge</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="numero"/>
+                <field name="cliente_id"/>
+                <field name="monto"/>
+                <field name="metodo_pago"/>
+                <field name="fecha"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_telecom_recharge_form" model="ir.ui.view">
+        <field name="name">telecom.recharge.form</field>
+        <field name="model">telecom.recharge</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="numero"/>
+                        <field name="cliente_id"/>
+                        <field name="monto"/>
+                        <field name="metodo_pago"/>
+                        <field name="fecha"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_telecom_recharge" model="ir.actions.act_window">
+        <field name="name">Recargas</field>
+        <field name="res_model">telecom.recharge</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_telecom_recharge"
+              name="Recargas"
+              parent="telecom_core.menu_telecom_root"
+              action="action_telecom_recharge"
+              sequence="55"/>
+</odoo>

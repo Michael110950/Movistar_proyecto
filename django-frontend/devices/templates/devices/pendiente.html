@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Compra pendiente - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-warning">Tu compra quedó pendiente de confirmación.</div>
+    <h4>{{ orden.numero }}</h4>
+    <p>Total: ${{ orden.total }}</p>
+    <p class="text-muted">Presenta este número en una tienda física, o confirma abajo cuando hayas hecho tu transferencia.</p>
+    <form method="post" action="{% url 'confirmar_compra_celular' orden.numero %}">
+        {% csrf_token %}
+        <button class="btn btn-primary w-100" type="submit">Ya pagué — confirmar</button>
+    </form>
+    <a href="{% url 'mis_compras' %}" class="btn btn-outline-secondary w-100 mt-2">Volver a mis compras</a>
+</div>
+{% endblock %}

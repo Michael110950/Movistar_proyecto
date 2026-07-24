@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Compra confirmada - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-success">¡Compra realizada con éxito!</div>
+    <h4>Orden {{ orden.numero }}</h4>
+    <p>{{ orden.device_id.1 }}</p>
+    <p>Método de pago: {{ orden.metodo_pago }}</p>
+    <p>Subtotal: ${{ orden.subtotal }}</p>
+    <p>IVA: ${{ orden.iva }}</p>
+    <p><strong>Total: ${{ orden.total }}</strong></p>
+    <a href="{% url 'mis_compras' %}" class="btn btn-primary">Ver mis compras</a>
+</div>
+{% endblock %}

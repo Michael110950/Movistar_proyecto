@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mis Facturas - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Mis Facturas</h2>
+    {% if facturas %}
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr><th>Número</th><th>Plan</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+            {% for factura in facturas %}
+            <tr>
+                <td>{{ factura.numero }}</td>
+                <td>{{ factura.plan_id.1 }}</td>
+                <td>{{ factura.fecha }}</td>
+                <td>${{ factura.total }}</td>
+                <td>
+                    <span class="badge
+                        {% if factura.estado == 'pagada' %}bg-success
+                        {% elif factura.estado == 'anulada' %}bg-secondary
+                        {% else %}bg-warning text-dark{% endif %}">
+                        {{ factura.estado }}
+                    </span>
+                </td>
+                <td>
+                    {% if factura.estado == 'emitida' or factura.estado == 'borrador' %}
+                    <a href="{% url 'pagar_factura' factura.numero %}" class="btn btn-sm btn-primary">Pagar</a>
+                    {% endif %}
+                    <a href="{% url 'descargar_factura_pdf' factura.numero %}" class="btn btn-sm btn-outline-secondary">PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aún no tienes facturas registradas.</p>
+    {% endif %}
+    <a href="{% url 'mi_cuenta' %}" class="btn btn-outline-secondary">Volver a Mi Cuenta</a>
+</div>
+{% endblock %}

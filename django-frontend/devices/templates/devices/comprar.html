@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Comprar celular - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 480px;">
+    <div class="card shadow-sm mv-form-card">
+        <div class="card-body">
+            <h2 class="mb-4 text-center">Confirmar compra</h2>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted mb-1">{{ device.marca }}</h6>
+                    <h5>{{ device.nombre }}</h5>
+                    <p class="mb-0"><strong>${{ device.precio }}</strong> + IVA</p>
+                </div>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <label class="form-label">Método de pago</label>
+                <select class="form-select mb-3" name="metodo" id="metodo" required onchange="toggleReferencia()">
+                    <option value="">Selecciona un método</option>
+                    <option value="tarjeta">Tarjeta {% if not tiene_tarjeta %}(no tienes una guardada){% endif %}</option>
+                    <option value="efectivo">Efectivo (pagar en tienda física)</option>
+                    <option value="transferencia">Transferencia bancaria</option>
+                </select>
+                <div class="mb-3 d-none" id="campoReferencia">
+                    <label class="form-label">Número de comprobante</label>
+                    <input class="form-control" name="referencia" minlength="6" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Confirmar compra</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+function toggleReferencia() {
+    document.getElementById('campoReferencia').classList.toggle('d-none', document.getElementById('metodo').value !== 'transferencia');
+}
+</script>
+{% endblock %}

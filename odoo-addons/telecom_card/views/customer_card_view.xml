@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_telecom_customer_form_card" model="ir.ui.view">
+        <field name="name">telecom.customer.form.card</field>
+        <field name="model">telecom.customer</field>
+        <field name="inherit_id" ref="telecom_customer.view_telecom_customer_form"/>
+        <field name="arch" type="xml">
+            <field name="estado" position="after">
+                <field name="tarjeta_ultimos4" readonly="1"/>
+                <field name="tarjeta_titular" readonly="1"/>
+                <field name="tarjeta_vencimiento" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

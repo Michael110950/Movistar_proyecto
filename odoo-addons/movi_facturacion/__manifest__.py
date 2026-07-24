@@ -1,5 +1,5 @@
 {
-    'name': 'Telecom Billing',
+    'name': 'facturacion',
     'version': '1.0',
     'summary': 'Facturación',
     'category': 'Services',

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Compra confirmada - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <div class="alert alert-success">¡Contratación exitosa!</div>
+    <h4>Factura {{ factura.numero }}</h4>
+    <p>Fecha: {{ factura.fecha }}</p>
+    <p>Subtotal: ${{ factura.subtotal }}</p>
+    <p>IVA: ${{ factura.iva }}</p>
+    <p><strong>Total: ${{ factura.total }}</strong></p>
+    <a href="{% url 'mi_cuenta' %}" class="btn btn-primary">Ir a Mi Cuenta</a>
+</div>
+{% endblock %}

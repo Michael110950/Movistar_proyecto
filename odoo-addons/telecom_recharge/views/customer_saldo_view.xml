@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_telecom_customer_form_saldo" model="ir.ui.view">
+        <field name="name">telecom.customer.form.saldo</field>
+        <field name="model">telecom.customer</field>
+        <field name="inherit_id" ref="telecom_customer.view_telecom_customer_form"/>
+        <field name="arch" type="xml">
+            <field name="estado" position="after">
+                <field name="saldo" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

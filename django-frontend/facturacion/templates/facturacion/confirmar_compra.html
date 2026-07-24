@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Confirmar compra - Movistar{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 500px;">
+    <h2 class="mb-4">Confirmar contratación</h2>
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ plan.nombre }}</h5>
+            <p>
+                <strong>${{ plan.precio }}</strong> / mes<br>
+                {{ plan.gb }} GB · {{ plan.minutos }} min · {{ plan.sms }} SMS<br>
+                Velocidad: {{ plan.velocidad }}
+            </p>
+        </div>
+    </div>
+    <p class="text-muted small">Al confirmar, este plan reemplazará tu plan actual (si tienes uno) y se generará tu factura.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-primary w-100" type="submit">Confirmar y contratar</button>
+    </form>
+</div>
+{% endblock %}

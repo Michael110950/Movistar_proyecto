@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pago exitoso - Movistar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5" style="max-width: 500px;">
+        <div class="alert alert-success">¡Pago registrado con éxito!</div>
+        <h4>Factura {{ factura.numero }}</h4>
+        <p>Monto pagado: ${{ factura.total }}</p>
+        <p>Estado actual: <strong>{{ factura.estado }}</strong></p>
+        <a href="{% url 'mis_facturas' %}" class="btn btn-primary">Ver mis facturas</a>
+    </div>
+</body>
+</html>
